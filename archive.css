@@ -37,3 +37,50 @@ aside,.sheet,.detail{background:var(--cream);position:fixed;right:14px;top:14px;
 @media(max-width:360px){#tools .pill{padding-inline:4px}.tree~#tools .zoom #app{padding:0}.tree~#tools .pill:not(.round,.zoom)>svg:last-child{display:none}.tree~#tools .zoom button{padding:0 2px}.title{padding-inline:10px}.tree~#tools .pill:not(.round,.zoom){padding:0 6px}}
 @media print{.storyIndex, .linkActions{display:none!important}}
 
+
+/* Only the two draggable views own the touch gesture. Lists and sheets scroll natively. */
+#scene.interactive{overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+#scene.interactive .fan,#scene.interactive canvas{touch-action:none}
+#scene:not(.interactive),aside,.sheet,.detail,#menu,.stage{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#tools button,nav button,header button,.panelTop button{touch-action:manipulation}
+#tools .zoom [data-do=fit]{font-variant-numeric:tabular-nums}
+.shortGen{display:none}
+@media(hover:none){
+ .node:hover:not(.picked)>path:first-child,.node:hover:not(.picked)>rect{filter:none;stroke:#faf9f4;stroke-width:1.7}
+ .node:hover:not(.picked)>rect{stroke:none}
+ .node:hover:not(.picked)>circle:first-child{fill:#faf9f4}
+}
+@media(max-width:670px){
+ #tools .pill.zoom{height:44px;padding:0 2px}
+ #tools .zoom button.round{height:44px;width:40px}
+ #tools .zoom button.round svg{width:18px;height:18px}
+ #tools .zoom [data-do=fit]{min-width:47px;padding:0 1px;font-size:12px}
+ #tools .pill:not(.round,.zoom){height:44px}
+ .tree~#tools [data-do=home]{width:40px;height:40px}
+}
+@media(max-width:374px){
+ .shortGen{display:inline}.longGen{display:none}
+}
+@media(max-width:360px){
+ #tools .zoom button.round{width:35px}
+ #tools .zoom [data-do=fit]{min-width:42px;font-size:11px}
+}
+@media(min-width:540px) and (max-height:510px) and (orientation:landscape){
+ #app header{top:10px;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
+ #app header .middle{top:0}
+ #app .interactive~nav.pill,#app .interactive~#tools{bottom:max(10px,env(safe-area-inset-bottom));width:auto;max-width:none;transform:none;height:43px}
+ #app .interactive~nav.pill{left:max(10px,env(safe-area-inset-left));right:auto}
+ #app .interactive~#tools{left:auto;right:max(10px,env(safe-area-inset-right));gap:4px}
+ #app .interactive~nav button{font-size:11px;padding:0 6px}
+ #app .interactive~#tools .pill:not(.round,.zoom){font-size:11px;padding:0 8px;gap:3px}
+ #tools .pill:not(.round,.zoom)>svg:first-child,#tools [data-do=full]{display:none}
+ #tools .zoom button.round{height:38px;width:38px}
+ #tools .zoom [data-do=fit]{min-width:42px;padding:0 1px}
+ .shortGen{display:inline}.longGen{display:none}
+}
+@media(min-width:540px) and (max-width:700px) and (max-height:510px) and (orientation:landscape){
+ #app .interactive~nav button{padding:0 4px;font-size:10.5px}
+ #tools .pill:not(.round,.zoom)>svg{display:none}
+ #app .interactive~#tools .pill:not(.round,.zoom){padding:0 6px}
+ #tools .zoom button.round{width:34px}
+}
